@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToolBox – All Your Tools in One Place</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="intro">
+        <div class="toolbox-animation">🔧</div>
+    </div>
+
+    <div id="app">
+        <header>
+            <div class="logo">
+                <span class="tool">Tool</span><span class="box">Box</span>
+            </div>
+        </header>
+
+        <main>
+            <section class="search-section">
+                <h1>All Your Tools in One Place</h1>
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Araç ara..."
+                    autocomplete="off"
+                >
+                <div id="suggestions"></div>
+            </section>
+
+            <section class="tools-section">
+                <div id="toolsContainer"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>© 2026 ToolBox</p>
+            <a href="#">Contact</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Feedback</a>
+        </footer>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="script.js"></script>
+
+<!-- YENİ ARAÇLAR -->
+
+<section id="diceTool" class="new-tool">
+  <h2>🎲 Zar Atıcı</h2>
+
+  <div class="tool-layout">
+    <aside class="tool-settings">
+      <h3>Özellikler</h3>
+
+      <label>
+        <input type="checkbox" id="diceAnimation" checked>
+        Animasyon
+      </label>
+
+      <label>
+        <input type="checkbox" id="diceSound" checked>
+        Zar sesi
+      </label>
+
+      <p>Atış sayısı: <b id="diceCount">0</b></p>
+
+      <button id="clearDiceHistory">Kayıtları temizle</button>
+    </aside>
+
+    <div class="dice-center">
+      <div id="dice" class="dice">⚀</div>
+      <h2 id="diceResult">Zarını at!</h2>
+      <button id="rollDice">ZAR AT</button>
+    </div>
+
+    <aside class="dice-history">
+      <h3>Son 10 atış</h3>
+      <div id="diceHistory"></div>
+    </aside>
+  </div>
+</section>
+
+<section id="puzzleTool" class="new-tool">
+  <h2>🧩 Fotoğraflı Yapboz</h2>
+
+  <div class="tool-layout puzzle-layout">
+    <aside class="tool-settings">
+      <h3>Yapboz ayarları</h3>
+
+      <label for="puzzleImage">Fotoğraf seç</label>
+      <input type="file" id="puzzleImage" accept="image/*">
+
+      <label for="puzzlePieces">Parça sayısı</label>
+      <select id="puzzlePieces">
+        <option value="12">12 parça</option>
+        <option value="24">24 parça</option>
+        <option value="48">48 parça</option>
+        <option value="100">100 parça</option>
+        <option value="200">200 parça</option>
+      </select>
+
+      <button id="startPuzzle">Yapbozu başlat</button>
+
+      <p id="puzzleProgress">0 / 0 parça</p>
+    </aside>
+
+    <div class="puzzle-center">
+      <h3>Karışık parçalar</h3>
+      <div id="puzzlePiecesTray"></div>
+
+      <h3>Yapboz alanı</h3>
+      <div id="puzzleBoard"></div>
+    </div>
+  </div>
+</section>
+</body>
+</html>
